@@ -1,32 +1,60 @@
 
 import os
-import sys
-import time
-
-# SHERU OSINT - Main Interface
 
 VERSION = "1.0.0"
 
-BANNER = r"""
-  ███████╗██╗  ██╗███████╗██████╗ ██╗   ██╗
-  ██╔════╝██║  ██║██╔════╝██╔══██╗██║   ██║
-  ███████╗███████║█████╗  ██████╔╝██║   ██║
-  ╚════██║██╔══██║██╔══╝  ██╔══██╗╚██╗ ██╔╝
-  ███████║██║  ██║███████╗██║  ██║ ╚████╔╝
-  ╚══════╝╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝  ╚═══╝
 
-           S H E R U   O S I N T
+BANNER = r"""
+  ____  _   _ _____ ____  _   _   ___  ____  _   _
+ / ___|| | | | ____|  _ \| | | | / _ \|  _ \| | | |
+ \___ \| |_| |  _| | |_) | | | | | | | | |_) | | | |
+  ___) |  _  | |___|  _ <| |_| | | |_| |  __/| |_| |
+ |____/|_| |_|_____|_| \_\\___/   \___/|_|    \___/
+ 
+          S H E R U   O S I N T
 """
 
+
 def clear_screen():
-    os.system("clear" if os.name != "nt" else "cls")
+    os.system("clear")
 
 
 def show_banner():
-    print("\033[1;36m" + BANNER + "\033[0m")
-    print(f"             Version: {VERSION}")
-    print("       Open-Source Intelligence Tool")
-    print("\033[1;34m" + "=" * 53 + "\033[0m")
+    print("\033[96m" + BANNER + "\033[0m")
+    print(f"             Version {VERSION}")
+    print("        Public Information Research Tool")
+    print("=" * 55)
+
+
+def username_menu():
+    from modules.username_osint import run_username_osint
+
+    while True:
+        print("\n========== USERNAME OSINT ==========")
+        print("[1] Scan all websites")
+        print("[2] Select specific websites")
+        print("[0] Back to main menu")
+
+        choice = input("\nSelect an option: ").strip()
+
+        if choice in ("1", "2"):
+            # The scanner asks which websites to use.
+            # Option 1 scans all; option 2 allows selection.
+            run_username_osint()
+
+        elif choice == "0":
+            break
+
+        else:
+            print("\n[!] Invalid option.")
+
+
+def about():
+    print("\n========== ABOUT SHERU OSINT ==========")
+    print(f"Version: {VERSION}")
+    print("A public-profile research tool.")
+    print("Uses publicly accessible profile URLs.")
+    print("\nUse responsibly and respect website rules.")
 
 
 def main_menu():
@@ -34,84 +62,35 @@ def main_menu():
         clear_screen()
         show_banner()
 
-        print("\n[ MAIN MENU ]\n")
-        print("[1] Username OSINT")
-        print("[2] Phone Number OSINT")
-        print("[3] About SHERU OSINT")
+        print("\n[1] Username OSINT")
+        print("[2] Phone Number OSINT (Under Development)")
+        print("[3] About")
         print("[0] Exit")
 
-        print("\n" + "-" * 53)
-
-        choice = input("\n[SHERU] Select an option: ").strip()
+        choice = input("\nSelect an option: ").strip()
 
         if choice == "1":
             username_menu()
 
         elif choice == "2":
-            clear_screen()
-            show_banner()
-            print("\n[!] Phone OSINT is under development.")
-            input("\nPress Enter to return...")
+            print("\n[!] Phone Number OSINT is not available yet.")
+            input("\nPress Enter to continue...")
 
         elif choice == "3":
             about()
+            input("\nPress Enter to continue...")
 
         elif choice == "0":
-            print("\n[SHERU] Exiting...")
-            sys.exit(0)
-
-        else:
-            print("\n[!] Invalid selection.")
-            time.sleep(1)
-
-
-def username_menu():
-    while True:
-        clear_screen()
-        show_banner()
-
-        print("\n[ USERNAME OSINT ]\n")
-        print("[1] Scan all websites")
-        print("[2] Custom website selection")
-        print("[0] Back to main menu")
-
-        choice = input("\n[SHERU] Select an option: ").strip()
-
-        if choice == "1":
-            print("\n[!] Username scanner will be connected soon.")
-            input("\nPress Enter to return...")
-
-        elif choice == "2":
-            print("\n[!] Custom scanner will be connected soon.")
-            input("\nPress Enter to return...")
-
-        elif choice == "0":
+            print("\n[+] Exiting SHERU OSINT...")
             break
 
         else:
-            print("\n[!] Invalid selection.")
-            time.sleep(1)
-
-
-def about():
-    clear_screen()
-    show_banner()
-
-    print("\n[ ABOUT ]\n")
-    print("Project : SHERU OSINT")
-    print("Version : " + VERSION)
-    print("Language: Python")
-    print("Purpose : Public-source intelligence research")
-    print("\nThis tool is intended for lawful,")
-    print("privacy-respecting OSINT research.")
-
-    input("\nPress Enter to return...")
+            print("\n[!] Invalid option.")
+            input("\nPress Enter to continue...")
 
 
 if __name__ == "__main__":
     try:
         main_menu()
     except KeyboardInterrupt:
-        print("\n\n[SHERU] Interrupted. Goodbye!")
-        sys.exit(0)
-  
+        print("\n\n[!] SHERU OSINT stopped.")
